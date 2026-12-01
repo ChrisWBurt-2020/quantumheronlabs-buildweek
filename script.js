@@ -118,6 +118,7 @@ if (footerEl && 'IntersectionObserver' in window) {
 // the focused door.
 const pillarTrack = document.querySelector('[data-pillar-track]');
 const pillarCards = [...document.querySelectorAll('[data-pillar-card]')];
+const doorScenes = [...document.querySelectorAll('[data-door-scene]')];
 const pillFor = (name) => document.querySelector(`[data-pill="${name}"]`);
 let focusedCard = null;
 
@@ -136,6 +137,8 @@ function setFocusedCard(card) {
   const prev = document.querySelector('[data-track-prev]');
   const next = document.querySelector('[data-track-next]');
   const i = pillarCards.indexOf(card);
+  // Door scenes: the focused door's scene is the stage (see landing.css).
+  doorScenes.forEach((scene, sceneIndex) => scene.classList.toggle('is-active', sceneIndex === i));
   if (prev) prev.disabled = i <= 0;
   if (next) next.disabled = i >= pillarCards.length - 1;
 }

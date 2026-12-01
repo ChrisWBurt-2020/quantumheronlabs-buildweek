@@ -1,4 +1,4 @@
-> **HISTORICAL RECORD — July 2026.** This document narrates the OpenAI Build Week submission as it stood at the July 2026 deadline. It is preserved as provenance, not updated to the present. The judge guide URL, test-account items, pre-deadline checklists, and "risks still open" in it are retired. Current state: root `/` is the contracting page, `/platform/` is the showcase — see `README.md`.
+> **HISTORICAL RECORD — July 2026.** This document narrates the OpenAI Build Week submission as it stood at the July 2026 deadline. It is preserved as provenance, not updated to the present. The judge guide URL, test-account items, pre-deadline checklists, and "risks still open" in it are retired. Current state: see `README.md` — this document is not the current-state description.
 
 ---
 
@@ -14,8 +14,8 @@
 - **One line:** A provenance-first interpretation workspace that turns source media into inspectable understanding, durable memory, and controlled action.
 - **Live demo:** <https://quantumheronlabs.com>
 - **Judge guide:** <https://quantumheronlabs.com/?audience=judge#judge>
-- **Public site repository:** <https://github.com/ChrisWBurt-2020/quantumheronlabs-buildweek>
-- **Application repository:** <https://github.com/ChrisWBurt-2020/exocortex-hub>
+- **Public site repository:** <https://github.com/QuantumHeronLabs/quantumheronlabs-buildweek>
+- **Application repository:** <https://github.com/QuantumHeronLabs/exocortex-hub>
 
 Apps for Your Life is the strongest fit because the primary audience is an individual managing everyday attention, learning, and action. Education is plausible, but it describes only Heron Learn and weakens the larger Feed → Learn → Client → Graph story.
 

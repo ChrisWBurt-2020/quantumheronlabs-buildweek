@@ -65,7 +65,7 @@ mustInclude("root", home, 'data-contact-modal', "contact modal");
 mustInclude("root", home, 'class="pillar-card beam reveal"', "BorderBeam hook on pillar cards");
 mustExclude("root", home, 'href="platform/"', "platform link (platform page removed 2026-12-01 — private)");
 mustExclude("root", home, 'data-menu-button', "header menu button (removed — pill nav replaces it)");
-mustInclude("root", home, 'href="landing.css?v=20261201c"', "external landing stylesheet (the live CSP blocks inline styles)");
+mustInclude("root", home, 'href="landing.css?v=20261201d"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
@@ -106,7 +106,7 @@ for (const [needle, why] of [
   ["No public pricing", "no-pricing statement for the contracting pillar"],
   ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
   ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ['href="../landing.css?v=20261201c"', "external landing stylesheet"],
+  ['href="../landing.css?v=20261201d"', "external landing stylesheet"],
 ]) mustInclude("contracting", contracting, needle, why);
 if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
 mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
@@ -131,7 +131,7 @@ for (const [needle, why] of [
   ["captured from the production system on December 1, 2026", "capture provenance line"],
   ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
   ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
-  ['href="../../landing.css?v=20261201c"', "external landing stylesheet"],
+  ['href="../../landing.css?v=20261201d"', "external landing stylesheet"],
 ]) mustInclude("contracting/palmetteaux-estimator", caseStudy, needle, why);
 mustExclude("contracting/palmetteaux-estimator", caseStudy, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("contracting/palmetteaux-estimator", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");

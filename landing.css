@@ -44,6 +44,12 @@
 .hero-capture img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .hero-capture figcaption { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--ink-mute); }
 .hero-capture figcaption span { color: var(--ink-soft); }
+.capture-pair { grid-column: 1 / -1; margin: 8px 0 0; }
+.capture-pair .pair-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.capture-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.capture-pair figcaption { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--ink-mute); }
+.capture-pair figcaption span { color: var(--ink-soft); }
+@media (max-width: 640px) { .capture-pair .pair-imgs { grid-template-columns: 1fr; } }
 .pilot-proof { list-style: none; margin: 18px 0 0; padding: 0; }
 .pilot-proof li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
 .aside-link { margin: 16px 0 10px; }

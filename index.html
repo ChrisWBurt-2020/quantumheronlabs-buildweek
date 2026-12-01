@@ -50,9 +50,9 @@
     </script>
     <script src="heron-mascot.js?v=20260720d" defer></script>
     <script src="heron-particles.js?v=20261110c" defer></script>
-    <script src="script.js?v=20261201a" defer></script>
+    <script src="script.js?v=20261201b" defer></script>
   </head>
-  <body>
+  <body class="has-pillnav">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
@@ -60,16 +60,6 @@
         <span class="brand-mark" aria-hidden="true"><img src="assets/brand/qhl-mark-512.png" alt=""></span>
         <span><strong>Quantum Heron Labs</strong></span>
       </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-button>
-        <span></span><span></span><span></span><span class="sr-only">Open menu</span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary" data-nav>
-        <a href="contracting/">Contracting</a>
-        <a href="community/">Community</a>
-        <a href="education/">Education</a>
-        <a href="platform/">Platform</a>
-        <a class="nav-cta" href="#pillars">Find your door <span>↓</span></a>
-      </nav>
     </header>
 
     <main id="main">
@@ -77,11 +67,10 @@
         <div class="hero-grid"></div>
         <div class="hero-copy reveal">
           <p class="kicker">QUANTUM HERON LABS · WOODRUFF, SOUTH CAROLINA</p>
-          <h1>Three doors.<br />One <em>proof base.</em></h1>
+          <h1>Three doors.<br />One <em>site.</em></h1>
           <p class="hero-lede">I&rsquo;m Chris Burt. I build AI systems that have to work in the real world &mdash; and Quantum Heron Labs now has a separate door for each kind of visitor, so nobody has to wade through somebody else&rsquo;s page. Pick the one that sounds like you.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="#pillars">Find your door <span>↓</span></a>
-            <a class="button button-ghost" href="platform/">See the proof base <span>→</span></a>
           </div>
           <p class="email-hint reveal">Not sure which door? Email <a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a> with what you&rsquo;re trying to do &mdash; I&rsquo;ll point you at the right one, or honestly say none of them fit.</p>
           <div class="hero-proofline reveal" aria-label="Live surfaces">
@@ -106,9 +95,17 @@
 
       <section id="pillars" class="pillars section-pad">
         <div class="section-label reveal"><span>01</span> THE THREE DOORS</div>
-        <p class="pillars-intro reveal">Scroll — each card lights up as it reaches you. Every door has its own page, its own language, and its own way in. Nothing cross-sells inside a door except a quiet link to the other two at the bottom.</p>
+        <p class="pillars-intro reveal">Three doors, side by side &mdash; scroll sideways through them. The door in the middle is lit; every door has its own page, its own language, and its own way in.</p>
+        <div class="pillars-controls reveal">
+          <span class="scroll-hint" aria-hidden="true">Scroll sideways <span class="hint-arrow">&rarr;</span></span>
+          <span class="track-arrows">
+            <button class="track-arrow" type="button" data-track-prev aria-label="Previous door">&larr;</button>
+            <button class="track-arrow" type="button" data-track-next aria-label="Next door">&rarr;</button>
+          </span>
+        </div>
+        <div class="pillar-track" data-pillar-track tabindex="0" role="region" aria-label="The three doors — scroll sideways">
 
-        <article class="pillar-card reveal" data-pillar-card>
+        <article class="pillar-card beam reveal" data-pillar-card>
           <p class="pillar-num">01 · BUILD</p>
           <h2>Contracting &amp; <em>consultancy</em></h2>
           <p class="pillar-for">For startups, agencies &amp; tech teams</p>
@@ -122,7 +119,7 @@
           <p class="pillar-tag">Way in: email with subject <b>[Contracting]</b></p>
         </article>
 
-        <article class="pillar-card reveal" data-pillar-card>
+        <article class="pillar-card beam reveal" data-pillar-card>
           <p class="pillar-num">02 · LOCAL</p>
           <h2>Community &amp; <em>small-business help</em></h2>
           <p class="pillar-for">For independently owned businesses across the Upstate</p>
@@ -136,7 +133,7 @@
           <p class="pillar-tag">Way in: email with subject <b>[Community]</b></p>
         </article>
 
-        <article class="pillar-card reveal" data-pillar-card>
+        <article class="pillar-card beam reveal" data-pillar-card>
           <p class="pillar-num">03 · LEARN</p>
           <h2>Education &amp; <em>the future of learning</em></h2>
           <p class="pillar-for">For families, educators &amp; education businesses</p>
@@ -150,20 +147,37 @@
           <p class="pillar-tag">Way in: email with subject <b>[Education]</b></p>
         </article>
 
-        <article class="pillar-card pillar-card--platform reveal" data-pillar-card>
-          <p class="pillar-num">UNDERNEATH ALL THREE · THE PLATFORM</p>
-          <h2>Want the <em>backstory?</em></h2>
-          <p class="pillar-lede">Heron is the proof system behind every door above: a three-surface platform — Feed, Graph, Learn — built evidence-first, plus the OpenAI Build Week story. Every pillar links down to it; it sells nothing.</p>
-          <a class="button button-ghost pillar-cta" href="platform/">Explore the platform <span>→</span></a>
-        </article>
+</div>
       </section>
     </main>
 
     <footer>
-      <div class="footer-mark">Quantum Heron Labs · 2026 · BUILD 2026.12.01.9</div>
+      <div class="footer-mark">Quantum Heron Labs · 2026 · BUILD 2026.12.01.10</div>
       <div><b>Quantum Heron Labs</b><p>Build · Local · Learn — Woodruff, South Carolina.</p></div>
-      <nav aria-label="Footer"><a href="contracting/">Contracting</a><a href="community/">Community</a><a href="education/">Education</a><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a><a href="platform/">Platform</a><a href="privacy/">Privacy</a><a href="https://heronfeed.quantumheronlabs.com">Feed ↗</a><a href="https://graph.quantumheronlabs.com/?demo=public">Graph (sample) ↗</a><span title="Private by design — a family's learning records, tailnet only">Learn (private by design)</span><a href="#top">Top ↑</a></nav>
+      <nav aria-label="Footer"><a href="contracting/">Contracting</a><a href="community/">Community</a><a href="education/">Education</a><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a><a href="privacy/">Privacy</a><a href="https://heronfeed.quantumheronlabs.com">Feed ↗</a><a href="https://graph.quantumheronlabs.com/?demo=public">Graph (sample) ↗</a><span title="Private by design — a family's learning records, tailnet only">Learn (private by design)</span><a href="#top">Top ↑</a></nav>
     </footer>
+
+    <nav class="pillnav" aria-label="Sections" data-pillnav>
+      <a class="pill" href="" data-pill="home">Home</a>
+      <a class="pill" href="contracting/" data-pill="contracting">Contracting</a>
+      <a class="pill" href="community/" data-pill="community">Community</a>
+      <a class="pill" href="education/" data-pill="education">Education</a>
+      <button class="pill pill-contact" type="button" data-contact-open>Contact</button>
+    </nav>
+    <dialog class="contact-modal" data-contact-modal aria-labelledby="contact-title">
+      <div class="contact-card">
+        <button class="contact-close" type="button" data-contact-close aria-label="Close contact panel">&times;</button>
+        <p class="kicker">START A CONVERSATION</p>
+        <h2 id="contact-title">One email. <em>Three doors.</em></h2>
+        <p class="contact-email"><a href="mailto:chris@quantumheronlabs.com">chris@quantumheronlabs.com</a></p>
+        <p class="contact-note">Chris Burt &middot; Quantum Heron Labs LLC &middot; Woodruff, South Carolina. I read every email myself and reply personally. No form, no newsletter, nothing stored on this site &mdash; put the door in the subject line:</p>
+        <div class="contact-tags">
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BContracting%5D%20">[Contracting] <span>tech teams &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BCommunity%5D%20">[Community] <span>Upstate businesses &nearr;</span></a>
+          <a class="button button-dark" href="mailto:chris@quantumheronlabs.com?subject=%5BEducation%5D%20">[Education] <span>families &amp; educators &nearr;</span></a>
+        </div>
+      </div>
+    </dialog>
     <script src="assets/vendor/heron-companion/heron-companion.iife.js?v=3.0.7" data-heron-companion data-heron-app="quantum" data-anonymous="true" data-bootstrap-url="https://heronclient.quantumheronlabs.com/api/v2/companion/bootstrap"></script>
   </body>
 </html>

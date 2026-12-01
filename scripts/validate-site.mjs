@@ -21,7 +21,6 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const CACHE_BUST = "20261110c";
-const BUILD_STAMP = "2026.11.10.2";
 
 async function load(rel) {
   try {
@@ -57,10 +56,15 @@ for (const [needle, why] of [
   ['href="contracting/"', "link to the Contracting door"],
   ['href="community/"', "link to the Community door"],
   ['href="education/"', "link to the Education door"],
-  ['href="platform/"', "link to the platform showcase"],
   ["tailnet only", "honest private status for Learn on root"],
 ]) mustInclude("root", home, needle, why);
-if ((home.match(/data-pillar-card/g) || []).length !== 4) errors.push("root: expected exactly 4 pillar cards (3 doors + platform strip)");
+if ((home.match(/data-pillar-card/g) || []).length !== 3) errors.push("root: expected exactly 3 pillar cards (the three doors)");
+mustInclude("root", home, 'data-pillar-track', "horizontal pillar track");
+mustInclude("root", home, 'data-pillnav', "bottom sticky pill nav");
+mustInclude("root", home, 'data-contact-modal', "contact modal");
+mustInclude("root", home, 'class="pillar-card beam reveal"', "BorderBeam hook on pillar cards");
+mustExclude("root", home, 'href="platform/"', "platform link (platform page removed 2026-12-01 — private)");
+mustExclude("root", home, 'data-menu-button', "header menu button (removed — pill nav replaces it)");
 mustInclude("root", home, 'href="landing.css?v=20261201c"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
@@ -75,69 +79,13 @@ mustExclude("root", home, ' style="', "inline style attribute on root (blocked b
 mustExclude("root", home, "audience=judge", "retired judge funnel");
 mustExclude("root", home, 'id="judge"', "retired judge section");
 
-// ------------------------------------------------------------ platform
-const platform = await load("platform/index.html");
-structuralChecks("platform", platform);
-for (const [needle, why] of [
-  ['id="now"', "since-July lead surfaces section"],
-  ['id="original"', "original surfaces section"],
-  ['id="build-week"', "Build Week history section"],
-  ['id="demos"', "public demos section"],
-  ['id="contracting"', "contracting close section"],
-  ['href="/contracting/#services"', "contracting close link to services"],
-  ['href="/contracting/#pilot"', "contracting close link to pilot"],
-  ["57M+", "local corpora scale line"],
-  ["23 live personas, human-gated, routed to 6 outputs", "personas line"],
-  ['href="learn/"', "link to the Learn sample demo"],
-  ['href="graph/"', "link to the Graph sample demo"],
-  ["sample data", "sample-data labelling for the public demos"],
-  [`BUILD ${BUILD_STAMP}`, "current platform build stamp"],
-  [`styles.css?v=${CACHE_BUST}`, "current shared stylesheet cache-bust"],
-  [`script.js?v=${CACHE_BUST}`, "current shared script cache-bust"],
-  [`platform.css?v=${CACHE_BUST}`, "platform-only stylesheet (external; the live CSP blocks inline styles)"],
-]) mustInclude("platform", platform, needle, why);
-for (const [needle, why] of [
-  ["learn.quantumheronlabs.com", "dead Learn subdomain claim (404; real Study Loop is private)"],
-  ["d06a5735", "hard-coded July judge trace ID"],
-  ["heron_guide", "retired judge/guide funnel parameters"],
-  ["Your first three minutes", "retired judge first-three-minutes funnel"],
-  ["companion/bootstrap", "404 companion bootstrap"],
-  ["data-heron-companion", "companion SDK bootstrap (removed from platform)"],
-  ["assets/brand/surfaces/", "removed unprovenanced July surface icon set"],
-  ["Captured from the live app", "July fixture captures presented as current"],
-  ["GPT-5.6", "retired single-model centre (routing/governor story instead)"],
-  ["<style", "inline style block (blocked by the live CSP; use platform.css)"],
-]) mustExclude("platform", platform, needle, why);
-
-// ------------------------------------------------------- public demos
-for (const demo of ["learn", "graph"]) {
-  const html = await load(`platform/${demo}/index.html`);
-  if (!html) continue;
-  structuralChecks(`platform/${demo}`, html);
-  mustInclude(`platform/${demo}`, html, "Demo — sample data", "visible sample-data label");
-  mustInclude(`platform/${demo}`, html, "private", "honest private status for the real surface");
-  mustExclude(`platform/${demo}`, html, "learn.quantumheronlabs.com", "dead Learn subdomain");
-  mustExclude(`platform/${demo}`, html, "graph.quantumheronlabs.com", "private Graph subdomain presented as public");
-  mustExclude(`platform/${demo}`, html, "fetch(", "backend calls from a static dummy demo");
-  // The live site CSP (script-src/style-src 'self') blocks inline code:
-  // demo CSS/JS must live in external files or the demos render inert.
-  // (Regression guard for the 2026-11-10 live defect: Graph drew 0 nodes
-  // and the Learn quiz never ran because both shipped inline.)
-  mustInclude(`platform/${demo}`, html, 'href="styles.css?v=' + CACHE_BUST + '"', "external demo stylesheet");
-  mustInclude(`platform/${demo}`, html, 'src="demo.js?v=' + CACHE_BUST + '"', "external demo script");
-  mustExclude(`platform/${demo}`, html, "<style", "inline style block (blocked by the live CSP)");
-  mustExclude(`platform/${demo}`, html, ' style="', "inline style attribute (blocked by the live CSP)");
-  mustExclude(`platform/${demo}`, html, "<script>", "inline script block (blocked by the live CSP)");
-  const demoJs = await load(`platform/${demo}/demo.js`);
-  mustExclude(`platform/${demo}/demo.js`, demoJs, "fetch(", "backend calls from a static dummy demo");
-}
-
 // ------------------------------------------------------------ privacy
 // The last inline block on the site (removed 2026-11-10): the privacy
 // page's .legal typography was CSP-dead inline, same disease as root
 // and platform. Guard it like the others.
 const privacy = await load("privacy/index.html");
 mustInclude("privacy", privacy, 'href="privacy.css?v=' + CACHE_BUST + '"', "external privacy stylesheet (the live CSP blocks inline styles)");
+mustExclude("privacy", privacy, 'href="../platform/"', "platform link (platform page removed 2026-12-01 — private)");
 mustExclude("privacy", privacy, "<style", "inline style block on privacy (blocked by the live CSP; use privacy.css)");
 mustExclude("privacy", privacy, ' style="', "inline style attribute on privacy (blocked by the live CSP)");
 
@@ -212,6 +160,11 @@ for (const [needle, why] of [
   ["../assets/product/learn/kids-board-golden-road.webp", "study board capture"],
   ['href="../community/"', "bridge to the Community door for education businesses"],
 ]) mustInclude("education", education, needle, why);
+for (const [label, page] of [["contracting", contracting], ["community", community], ["education", education]]) {
+  mustInclude(label, page, 'data-pillnav', "bottom sticky pill nav");
+  mustInclude(label, page, 'data-contact-modal', "contact modal");
+  mustExclude(label, page, 'href="../platform/"', "platform link (platform page removed 2026-12-01 — private)");
+}
 mustExclude("education", education, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("education", education, ' style="', "inline style attribute (blocked by the live CSP)");
 for (const page of [contracting, community, education]) {
@@ -225,25 +178,13 @@ for (const file of [
   "styles.css", "landing.css", "border-beam.css", "script.js", "heron-mascot.js", "heron-particles.js",
   "manifest.webmanifest", "robots.txt", "sitemap.xml", "favicon.png",
   "assets/brand/quantum-heron.png", "assets/brand/heron-og-20260719.png",
-  "platform/index.html", "platform/learn/index.html", "platform/graph/index.html",
-  "platform/platform.css",
   "privacy/index.html", "privacy/privacy.css",
   "contracting/index.html", "community/index.html", "education/index.html",
   "contracting/palmetteaux-estimator/index.html",
   "contracting/palmetteaux-estimator/drywall-hole.jpg",
   "contracting/palmetteaux-estimator/faucet-corroded.jpg",
-  "platform/learn/styles.css", "platform/learn/demo.js",
-  "platform/graph/styles.css", "platform/graph/demo.js",
 ]) {
   try { await access(path.join(root, file)); } catch { errors.push(`missing required asset: ${file}`); }
-}
-
-// The unprovenanced July icon set stays removed (one image system).
-for (const surface of ["watch", "feed", "graph", "learn", "client"]) {
-  try {
-    await access(path.join(root, `assets/brand/surfaces/heron-${surface}.png`));
-    errors.push(`assets/brand/surfaces/heron-${surface}.png must be removed (unprovenanced July set)`);
-  } catch { /* expected: absent */ }
 }
 
 // ------------------------------------------- fresh capture manifests
@@ -293,10 +234,11 @@ for (const file of [
 for (const dir of ["contracting/", "community/", "education/"]) {
   if (!dockerfile.includes(`COPY ${dir} `)) errors.push(`Dockerfile: pillar directory ${dir} is not COPYed (would 404 live)`);
 }
+if (dockerfile.includes("COPY platform/")) errors.push("Dockerfile: platform/ is still COPYed (platform page removed 2026-12-01 — private)");
 
 // ------------------------------------------------------------- sitemap
 const sitemap = await load("sitemap.xml");
-mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/platform/</loc>", "platform entry");
+mustExclude("sitemap", sitemap, "quantumheronlabs.com/platform/", "platform entry (removed 2026-12-01 — private)");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/</loc>", "contracting entry");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/palmetteaux-estimator/</loc>", "Palmetteaux case study entry");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/community/</loc>", "community entry");
@@ -308,4 +250,4 @@ if (errors.length) {
   errors.forEach((error) => console.error(`- ${error}`));
   process.exit(1);
 }
-console.log("Validated root (contracting), platform (showcase, honest status, no judge funnel), Learn + Graph sample demos, shared-file cache-busts, and sitemap.");
+console.log("Validated root (pillar router: horizontal track, pill nav, contact modal, no platform), the three pillar pages, privacy, and sitemap.");

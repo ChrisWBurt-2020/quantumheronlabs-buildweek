@@ -192,6 +192,36 @@ if (pillarTrack && pillarCards.length) {
   }
 }
 
+// Landing pills switch cards: a pill with data-goto-card focuses that
+// card in the track instead of navigating (its href stays the no-JS
+// fallback, straight to the door page).
+document.querySelectorAll('[data-goto-card]').forEach((pill) => {
+  pill.addEventListener('click', (event) => {
+    const card = pillarCards[Number(pill.getAttribute('data-goto-card'))];
+    if (!card) return;
+    event.preventDefault();
+    card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+});
+
+// Wheel over the track scrolls the track sideways (the landing page
+// itself never scrolls vertically). A card whose own copy overflows
+// keeps its internal vertical scroll until it reaches the end.
+if (pillarTrack) {
+  pillarTrack.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const card = event.target.closest('.pillar-card');
+    if (card && card.scrollHeight > card.clientHeight) {
+      const up = event.deltaY < 0;
+      const canScroll = up ? card.scrollTop > 0
+        : card.scrollTop + card.clientHeight < card.scrollHeight - 1;
+      if (canScroll) return;
+    }
+    event.preventDefault();
+    pillarTrack.scrollLeft += event.deltaY;
+  }, { passive: false });
+}
+
 // Bottom pill nav: Home re-lights when the hero is on screen (landing).
 const heroEl = document.querySelector('.hero');
 if (heroEl && pillFor('home') && 'IntersectionObserver' in window) {

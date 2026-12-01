@@ -52,11 +52,10 @@ function mustExclude(label, html, needle, why) {
 const home = await load("index.html");
 structuralChecks("root", home);
 for (const [needle, why] of [
-  ['id="pillars"', "pillar router section"],
+  ['class="landing-main"', "cards-only landing main"],
   ['href="contracting/"', "link to the Contracting door"],
   ['href="community/"', "link to the Community door"],
   ['href="education/"', "link to the Education door"],
-  ["tailnet only", "honest private status for Learn on root"],
 ]) mustInclude("root", home, needle, why);
 if ((home.match(/data-pillar-card/g) || []).length !== 3) errors.push("root: expected exactly 3 pillar cards (the three doors)");
 mustInclude("root", home, 'data-pillar-track', "horizontal pillar track");
@@ -65,6 +64,10 @@ mustInclude("root", home, 'data-contact-modal', "contact modal");
 mustInclude("root", home, 'class="pillar-card beam reveal"', "BorderBeam hook on pillar cards");
 mustExclude("root", home, 'href="platform/"', "platform link (platform page removed 2026-12-01 — private)");
 mustExclude("root", home, 'data-menu-button', "header menu button (removed — pill nav replaces it)");
+mustExclude("root", home, 'class="hero"', "hero/intro section (cards-only landing, 2026-12-01)");
+mustExclude("root", home, "<footer", "footer (cards-only landing, 2026-12-01)");
+mustExclude("root", home, "site-header", "site header (cards-only landing, 2026-12-01)");
+mustInclude("root", home, 'data-goto-card="0"', "landing pills switch cards");
 mustInclude("root", home, 'href="landing.css?v=20261201c"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");

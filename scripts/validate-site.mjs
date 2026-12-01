@@ -60,7 +60,7 @@ for (const [needle, why] of [
   ['href="platform/"', "link to the platform showcase"],
   ["tailnet only", "honest private status for Learn on root"],
 ]) mustInclude("root", home, needle, why);
-mustInclude("root", home, 'href="landing.css?v=20261112a"', "external landing stylesheet (the live CSP blocks inline styles)");
+mustInclude("root", home, 'href="landing.css?v=20261201a"', "external landing stylesheet (the live CSP blocks inline styles)");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
 // state; its stylesheet and hook must ship or the beam silently never runs.
 mustInclude("root", home, 'href="border-beam.css?v=20261115a"', "BorderBeam stylesheet");

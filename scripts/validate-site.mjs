@@ -61,7 +61,7 @@ for (const [needle, why] of [
   ["tailnet only", "honest private status for Learn on root"],
 ]) mustInclude("root", home, needle, why);
 if ((home.match(/data-pillar-card/g) || []).length !== 4) errors.push("root: expected exactly 4 pillar cards (3 doors + platform strip)");
-mustInclude("root", home, 'href="landing.css?v=20261201b"', "external landing stylesheet (the live CSP blocks inline styles)");
+mustInclude("root", home, 'href="landing.css?v=20261201c"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
@@ -158,11 +158,36 @@ for (const [needle, why] of [
   ["No public pricing", "no-pricing statement for the contracting pillar"],
   ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
   ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ['href="../landing.css?v=20261201b"', "external landing stylesheet"],
+  ['href="../landing.css?v=20261201c"', "external landing stylesheet"],
 ]) mustInclude("contracting", contracting, needle, why);
 if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
 mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("contracting", contracting, ' style="', "inline style attribute (blocked by the live CSP)");
+
+// Palmetteaux case study (2026-12-01): a worked proof under Contracting.
+// SCOPED PRICING EXCEPTION, by the owner's direction for this page only:
+// the dollar figures on this page are the Palmetteaux estimator's own
+// draft outputs for two specific jobs, presented as case-study evidence —
+// they are not Quantum Heron Labs prices and no offer is made from them.
+// The page must carry that framing explicitly (checked below), and the
+// no-pricing checks on the pillar pages above are unchanged.
+const caseStudy = await load("contracting/palmetteaux-estimator/index.html");
+structuralChecks("contracting/palmetteaux-estimator", caseStudy);
+for (const [needle, why] of [
+  ["Palmetteaux", "Palmetteaux naming"],
+  ["AI Draft", "AI Draft labelling from the tool itself"],
+  ["Human Reviewed", "human-review labelling"],
+  ["estimator outputs", "scoped framing: figures are estimator outputs, not QHL prices"],
+  ["not Quantum Heron Labs prices", "explicit no-QHL-pricing framing"],
+  ["currently paused", "honest business status (Palmetteaux is not taking bookings)"],
+  ["captured from the production system on December 1, 2026", "capture provenance line"],
+  ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
+  ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
+  ['href="../../landing.css?v=20261201c"', "external landing stylesheet"],
+]) mustInclude("contracting/palmetteaux-estimator", caseStudy, needle, why);
+mustExclude("contracting/palmetteaux-estimator", caseStudy, "<style", "inline style block (blocked by the live CSP)");
+mustExclude("contracting/palmetteaux-estimator", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");
+mustInclude("contracting", contracting, 'href="palmetteaux-estimator/"', "link from Contracting to the case study");
 
 const community = await load("community/index.html");
 structuralChecks("community", community);
@@ -204,6 +229,9 @@ for (const file of [
   "platform/platform.css",
   "privacy/index.html", "privacy/privacy.css",
   "contracting/index.html", "community/index.html", "education/index.html",
+  "contracting/palmetteaux-estimator/index.html",
+  "contracting/palmetteaux-estimator/drywall-hole.jpg",
+  "contracting/palmetteaux-estimator/faucet-corroded.jpg",
   "platform/learn/styles.css", "platform/learn/demo.js",
   "platform/graph/styles.css", "platform/graph/demo.js",
 ]) {
@@ -270,6 +298,7 @@ for (const dir of ["contracting/", "community/", "education/"]) {
 const sitemap = await load("sitemap.xml");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/platform/</loc>", "platform entry");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/</loc>", "contracting entry");
+mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/palmetteaux-estimator/</loc>", "Palmetteaux case study entry");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/community/</loc>", "community entry");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/education/</loc>", "education entry");
 mustInclude("sitemap", sitemap, "<lastmod>2026-11-10</lastmod>", "refreshed lastmod");

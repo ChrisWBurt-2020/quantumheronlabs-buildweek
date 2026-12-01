@@ -86,3 +86,25 @@
 .doors-strip .hire-lede a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { .pillar-points { grid-template-columns: 1fr; gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { .pillar-card { transition: none; transform: none; } }
+
+/* Palmetteaux case study (2026-12-01): two worked estimator examples.
+   Result cards present the Palmetteaux tool's own draft outputs —
+   evidence for the case study, not a Quantum Heron Labs price list. */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 34px; align-items: start; }
+.case-card { border: 1px solid var(--line); background: rgba(214,214,201,.03); }
+.case-photo { margin: 0; }
+.case-photo img { display: block; width: 100%; height: auto; }
+.case-photo figcaption { padding: 12px 20px 0; font-size: 13px; line-height: 1.55; color: var(--ink-mute); }
+.case-photo figcaption span { display: block; color: var(--ink-soft); font-weight: 700; letter-spacing: .06em; font-size: 12px; margin-bottom: 4px; }
+.case-result { padding: 8px 20px 22px; }
+.case-status { font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--lime); margin: 14px 0 6px; }
+.case-price { font-family: var(--serif); font-size: clamp(34px, 3.4vw, 48px); line-height: 1; margin: 0 0 14px; }
+.case-meta { list-style: none; margin: 0 0 6px; padding: 0; }
+.case-meta li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.case-meta li b { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; }
+.case-meta li span { color: var(--ink-soft); }
+.case-head { font-weight: 800; font-size: 14px; margin: 18px 0 8px; }
+.case-lines { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.case-result > p { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.case-note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 18px; }
+@media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } }

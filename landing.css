@@ -62,3 +62,27 @@
 .pilot-brief button { justify-self: start; margin-top: 12px; cursor: pointer; }
 .pilot-brief .brief-alt { margin: 6px 0 0; font-size: 13px; color: var(--ink-mute); }
 .pilot-brief .brief-alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Pillar router (2026-12-01): large door cards on the root page that
+   highlight as they scroll through the centre of the viewport.
+   The highlight is driven by script.js toggling .is-active via
+   IntersectionObserver — state (which door you are looking at),
+   never decoration alone. */
+.pillars-intro { max-width: 68ch; margin: 26px 0 6px; color: var(--ink-soft); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; }
+.pillar-card { margin-top: 30px; border: 1px solid var(--line); padding: clamp(28px, 4.5vw, 56px); background: rgba(214,214,201,.03); transition: border-color .35s ease, background .35s ease, transform .35s ease, box-shadow .35s ease, opacity .35s ease; opacity: .55; }
+.pillar-card.is-active { opacity: 1; border-color: var(--lime); background: var(--panel); transform: translateY(-4px); box-shadow: 18px 18px 0 var(--deep); }
+.pillar-card .pillar-num { margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--ink-mute); transition: color .35s ease; }
+.pillar-card.is-active .pillar-num { color: var(--lime); }
+.pillar-card h2 { margin: 14px 0 6px; font-family: var(--serif); font-size: clamp(38px, 4.6vw, 64px); line-height: .98; font-weight: 400; letter-spacing: -.03em; }
+.pillar-card h2 em { color: var(--orange); font-weight: 400; }
+.pillar-card .pillar-for { margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.pillar-card .pillar-lede { margin: 0; max-width: 72ch; color: var(--ink-soft); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; }
+.pillar-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pillar-points li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.pillar-cta { margin-top: 30px; }
+.pillar-card .pillar-tag { margin: 16px 0 0; font-size: 13px; color: var(--ink-mute); }
+.pillar-card--platform { padding: clamp(24px, 3.5vw, 40px); }
+.pillar-card--platform h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.doors-strip .hire-lede a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .pillar-points { grid-template-columns: 1fr; gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .pillar-card { transition: none; transform: none; } }

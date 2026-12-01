@@ -5,7 +5,7 @@
 
   var NODES = [
     { id:"town", label:"Marrow Creek", short:"Marrow Creek", type:"place", typeLabel:"Place · Town", x:360, y:250, r:22,
-      desc:"The fictional town at the centre of this sample graph. Every other node is a place, business, or landmark invented for Marrow Creek so the demo has something connected to explore.",
+      desc:"The fictional town at the center of this sample graph. Every other node is a place, business, or landmark invented for Marrow Creek so the demo has something connected to explore.",
       source:"Fictional source: 'Marrow Creek Town Guide (Sample Edition)', p. 1 — invented for this demo." },
     { id:"library", label:"Marrow Creek Library", short:"Library", type:"culture", typeLabel:"Archive / Culture · Library", x:205, y:150, r:17,
       desc:"A fictional two-room library on the creek bend, famous in this invented story for its map wall and its winter reading nights.",
@@ -14,8 +14,8 @@
       desc:"The old landing where the fictional ferry once crossed at low water. The timbers and ticket hut remain as a landmark in the sample data.",
       source:"Fictional source: 'Ferry Landing plaque (sample transcription)' — invented for this demo." },
     { id:"lighthouse", label:"Gull Rock Lighthouse", short:"Lighthouse", type:"landmark", typeLabel:"Landmark · Lighthouse", x:610, y:285, r:18,
-      desc:"A fictional lighthouse on Gull Rock, guiding the night ferry in this invented harbour. Its light pattern is a favourite detail in the sample stories.",
-      source:"Fictional source: Harbour log, Gull Rock — sample entry LH-07, invented for this demo." },
+      desc:"A fictional lighthouse on Gull Rock, guiding the night ferry in this invented harbor. Its light pattern is a favorite detail in the sample stories.",
+      source:"Fictional source: Harbor log, Gull Rock — sample entry LH-07, invented for this demo." },
     { id:"bakery", label:"Harbor Bakery", short:"Bakery", type:"business", typeLabel:"Business · Bakery", x:445, y:95, r:15,
       desc:"A fictional bakery near the ferry landing, known in the demo for salt-bread loaves baked before the first boat.",
       source:"Fictional source: Bakery day book (sample) — invented for this demo." },
@@ -34,9 +34,9 @@
     { id:"bell", label:"Bell Tower", short:"Bell Tower", type:"landmark", typeLabel:"Landmark · Tower", x:270, y:55, r:15,
       desc:"A fictional stone bell tower whose bell, in the sample data, marked ferry departures and market opening.",
       source:"Fictional source: Tower bell register (sample) — invented for this demo." },
-    { id:"harbour-office", label:"Harbour Master's Office", short:"Harbour Office", type:"business", typeLabel:"Business / Work · Office", x:585, y:395, r:15,
-      desc:"The fictional harbour office that keeps the tide table, ferry roster, and lighthouse log together — a neat example of sources linking nodes.",
-      source:"Fictional source: Harbour office tide table (sample) — invented for this demo." },
+    { id:"harbour-office", label:"Harbor Master's Office", short:"Harbor Office", type:"business", typeLabel:"Business / Work · Office", x:585, y:395, r:15,
+      desc:"The fictional harbor office that keeps the tide table, ferry roster, and lighthouse log together — a neat example of sources linking nodes.",
+      source:"Fictional source: Harbor office tide table (sample) — invented for this demo." },
     { id:"night-ferry", label:"Night Ferry", short:"Night Ferry", type:"place", typeLabel:"Place · Transport", x:640, y:190, r:14,
       desc:"The fictional evening ferry in the sample graph, running between the landing and Gull Rock when the lighthouse is lit.",
       source:"Fictional source: Night ferry timetable (sample) — invented for this demo." },
@@ -178,7 +178,7 @@
   });
 
   function applyZoom(){
-    // Zoom around centre of the viewBox (360,260)
+    // Zoom around center of the viewBox (360,260)
     viewport.setAttribute("transform","translate(360 260) scale("+scale+") translate(-360 -260)");
   }
   document.getElementById("zoom-in").addEventListener("click", function(){ scale=Math.min(1.8, +(scale+0.2).toFixed(2)); applyZoom(); });

@@ -31,7 +31,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 #heron-particles { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; pointer-events: none; opacity: .72; }
-body > *:not(#heron-particles):not(.site-header):not(.skip-link) { position: relative; z-index: 1; }
+body > *:not(#heron-particles):not(.site-header):not(.skip-link):not(.pillnav):not(.contact-modal) { position: relative; z-index: 1; }
 .legal { max-width: 720px; margin: 0 auto; padding: 140px 24px 80px; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }

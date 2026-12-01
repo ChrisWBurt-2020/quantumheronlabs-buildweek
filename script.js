@@ -111,15 +111,108 @@ if (footerEl && 'IntersectionObserver' in window) {
   }, { threshold: 0.05 }).observe(footerEl);
 }
 
-// Pillar cards (root router): the card crossing the centre band of the
-// viewport is the one you are reading, so it is the one that highlights.
-// .is-active is added/removed by this observer only; CSS owns the look.
+// Pillar track (root router): the centred card is the focused door —
+// it gets .is-focused AND the site's one BorderBeam (.beam-active,
+// HeronGold; see border-beam.css). One beam per screen: focusing a card
+// clears the beam from every other card. The bottom pill nav mirrors
+// the focused door.
+const pillarTrack = document.querySelector('[data-pillar-track]');
 const pillarCards = [...document.querySelectorAll('[data-pillar-card]')];
-if (pillarCards.length && 'IntersectionObserver' in window) {
-  const pillarObserver = new IntersectionObserver((entries) => {
+const pillFor = (name) => document.querySelector(`[data-pill="${name}"]`);
+let focusedCard = null;
+
+function setFocusedCard(card) {
+  if (!card || card === focusedCard) return;
+  focusedCard = card;
+  pillarCards.forEach((c) => {
+    const on = c === card;
+    c.classList.toggle('is-focused', on);
+    c.classList.toggle('beam-active', on);
+  });
+  const door = card.getAttribute('data-door');
+  document.querySelectorAll('[data-pill]').forEach((pill) => {
+    pill.classList.toggle('is-active', pill.getAttribute('data-pill') === door);
+  });
+  const prev = document.querySelector('[data-track-prev]');
+  const next = document.querySelector('[data-track-next]');
+  const i = pillarCards.indexOf(card);
+  if (prev) prev.disabled = i <= 0;
+  if (next) next.disabled = i >= pillarCards.length - 1;
+}
+
+function focusClosestCard() {
+  if (!pillarTrack || !pillarCards.length) return;
+  const mid = pillarTrack.getBoundingClientRect().left + pillarTrack.clientWidth / 2;
+  let best = null, bestDist = Infinity;
+  pillarCards.forEach((c) => {
+    const r = c.getBoundingClientRect();
+    const d = Math.abs(r.left + r.width / 2 - mid);
+    if (d < bestDist) { bestDist = d; best = c; }
+  });
+  setFocusedCard(best);
+}
+
+if (pillarTrack && pillarCards.length) {
+  pillarCards.forEach((c, i) => c.setAttribute('data-door', ['contracting', 'community', 'education'][i] || ''));
+  let ticking = false;
+  pillarTrack.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { focusClosestCard(); ticking = false; });
+  }, { passive: true });
+  const step = (dir) => {
+    const i = Math.max(0, Math.min(pillarCards.length - 1, pillarCards.indexOf(focusedCard) + dir));
+    pillarCards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
+  document.querySelector('[data-track-prev]')?.addEventListener('click', () => step(-1));
+  document.querySelector('[data-track-next]')?.addEventListener('click', () => step(1));
+  setFocusedCard(pillarCards[0]);
+
+  // The nudge: the first time the track scrolls into view, bump it
+  // sideways and back once, so the horizontal scroll is discoverable.
+  // Skipped for reduced motion and if the visitor already scrolled it.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const nudgeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        nudgeObserver.disconnect();
+        if (pillarTrack.scrollLeft > 0) return;
+        const t0 = performance.now();
+        const bump = (now) => {
+          const t = Math.min(1, (now - t0) / 900);
+          pillarTrack.scrollLeft = 56 * Math.sin(Math.PI * t);
+          if (t < 1) requestAnimationFrame(bump);
+          else { pillarTrack.scrollLeft = 0; focusClosestCard(); }
+        };
+        requestAnimationFrame(bump);
+      });
+    }, { threshold: 0.35 });
+    nudgeObserver.observe(pillarTrack);
+  }
+}
+
+// Bottom pill nav: Home re-lights when the hero is on screen (landing).
+const heroEl = document.querySelector('.hero');
+if (heroEl && pillFor('home') && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      entry.target.classList.toggle('is-active', entry.isIntersecting);
+      if (!entry.isIntersecting || !pillarTrack) return;
+      document.querySelectorAll('[data-pill]').forEach((pill) => {
+        pill.classList.toggle('is-active', pill.getAttribute('data-pill') === 'home');
+      });
     });
-  }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
-  pillarCards.forEach((card) => pillarObserver.observe(card));
+  }, { threshold: 0.4 }).observe(heroEl);
+}
+
+// Contact modal: the Contact pill opens it; Esc / backdrop / × close it.
+const contactModal = document.querySelector('[data-contact-modal]');
+if (contactModal) {
+  document.querySelectorAll('[data-contact-open]').forEach((btn) => {
+    btn.addEventListener('click', () => contactModal.showModal());
+  });
+  contactModal.querySelector('[data-contact-close]')?.addEventListener('click', () => contactModal.close());
+  contactModal.addEventListener('click', (event) => {
+    if (event.target === contactModal) contactModal.close();
+  });
 }

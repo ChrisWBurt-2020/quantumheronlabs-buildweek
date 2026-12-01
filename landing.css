@@ -165,3 +165,16 @@ body.has-pillnav { padding-bottom: 96px; }
   .pillnav { gap: 2px; padding: 5px; }
   .pillnav .pill { padding: 9px 8px; font-size: 11.5px; }
 }
+
+/* Cards-only landing (2026-12-01, Chris's direction): the root page IS
+   the three cards. No header, no hero, no footer — one viewport, no
+   vertical page scroll. The track owns horizontal movement; a card's
+   own copy scrolls inside the card only when it overflows. The pill
+   nav switches cards; Contact opens the modal. */
+body.landing-app { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; padding-bottom: 0; }
+.landing-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; width: min(100% - clamp(24px, 4vw, 72px), 1320px); margin: 0 auto; }
+.landing-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 4px 0; }
+.landing-main .pillar-track { flex: 1 1 auto; min-height: 0; align-items: stretch; padding: 18px 4px 92px; }
+.landing-main .pillar-card { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lime) transparent; }
+.landing-main .pillar-card::-webkit-scrollbar { width: 5px; }
+.landing-main .pillar-card::-webkit-scrollbar-thumb { background: var(--lime); }

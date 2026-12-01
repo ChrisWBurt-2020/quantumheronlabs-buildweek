@@ -21,7 +21,7 @@
     <link rel="icon" href="favicon.ico?v=20261122a" sizes="any" />
     <link rel="apple-touch-icon" href="assets/brand/icon-192.png?v=20261122a" />
     <link rel="stylesheet" href="styles.css?v=20261126a" />
-    <link rel="stylesheet" href="landing.css?v=20261201d" />
+    <link rel="stylesheet" href="landing.css?v=20261201e" />
     <link rel="stylesheet" href="border-beam.css?v=20261115a" />
     <script type="application/ld+json">
     {
@@ -50,12 +50,17 @@
     </script>
     <script src="heron-mascot.js?v=20260720d" defer></script>
     <script src="heron-particles.js?v=20261110c" defer></script>
-    <script src="script.js?v=20261201c" defer></script>
+    <script src="script.js?v=20261201d" defer></script>
   </head>
   <body class="has-pillnav landing-app">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <main id="main" class="landing-main">
+      <div class="door-scenes" aria-hidden="true">
+        <div class="door-scene door-scene--build is-active" data-door-scene></div>
+        <div class="door-scene door-scene--community" data-door-scene></div>
+        <div class="door-scene door-scene--education" data-door-scene></div>
+      </div>
       <div class="landing-bar">
         <span class="scroll-hint" aria-hidden="true">Scroll sideways <span class="hint-arrow">&rarr;</span></span>
         <span class="track-arrows">
@@ -65,6 +70,7 @@
       </div>
       <div class="pillar-track" data-pillar-track tabindex="0" role="region" aria-label="The three doors — scroll sideways">
       <article class="pillar-card beam reveal" data-pillar-card>
+        <img class="pillar-band" src="assets/scenes/scene-build-mobile.webp" alt="" aria-hidden="true" />
         <p class="pillar-num">01 · BUILD</p>
         <h2>Contracting &amp; <em>consultancy</em></h2>
         <p class="pillar-for">For startups, agencies &amp; tech teams</p>
@@ -78,6 +84,7 @@
         <p class="pillar-tag">Way in: email with subject <b>[Contracting]</b></p>
       </article>
       <article class="pillar-card beam reveal" data-pillar-card>
+        <img class="pillar-band" src="assets/scenes/scene-community-mobile.webp" alt="" aria-hidden="true" />
         <p class="pillar-num">02 · LOCAL</p>
         <h2>Community &amp; <em>small-business help</em></h2>
         <p class="pillar-for">For independently owned businesses across the Upstate</p>
@@ -91,6 +98,7 @@
         <p class="pillar-tag">Way in: email with subject <b>[Community]</b></p>
       </article>
       <article class="pillar-card beam reveal" data-pillar-card>
+        <img class="pillar-band" src="assets/scenes/scene-education-mobile.webp" alt="" aria-hidden="true" />
         <p class="pillar-num">03 · LEARN</p>
         <h2>Education &amp; <em>the future of learning</em></h2>
         <p class="pillar-for">For families, educators &amp; education businesses</p>

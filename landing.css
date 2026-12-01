@@ -178,3 +178,33 @@ body.landing-app { height: 100dvh; overflow: hidden; display: flex; flex-directi
 .landing-main .pillar-card { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lime) transparent; }
 .landing-main .pillar-card::-webkit-scrollbar { width: 5px; }
 .landing-main .pillar-card::-webkit-scrollbar-thumb { background: var(--lime); }
+
+/* Door scenes (2026-12-01, Chris's verdicts after the 3-pass
+   Playwright + Antigravity loop): each door card gets its own twilight
+   scene as a full-stage backdrop — Build's creek and half-built
+   footbridge, Community's storefront porch under the oak, Education's
+   reading tree. Backdrop form as approved: the dim centre and vivid
+   edges are baked into the scene WebPs (assets/scenes/), so this layer
+   only crossfades and settles as the centred card changes. The active
+   scene follows .is-focused via script.js (data-door-scene). Mobile:
+   the scene drops to a dim backdrop and each card carries its own
+   scene as a header band (the pass-3 treatment, ratified by Chris —
+   it replaces the earlier in-card corner-accent idea). The layer
+   lives INSIDE main, not as a direct body child: styles.css lifts
+   every direct body child to position:relative / z-index 1 (to sit
+   above the particles canvas), which would un-fix and collapse it. */
+.door-scenes { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--paper); pointer-events: none; }
+.door-scene { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.05); transition: opacity .7s ease, transform 1.6s cubic-bezier(.22, .61, .21, 1); }
+.door-scene.is-active { opacity: 1; transform: scale(1); }
+.door-scene--build { background-image: url("assets/scenes/scene-build.webp"); }
+.door-scene--community { background-image: url("assets/scenes/scene-community.webp"); }
+.door-scene--education { background-image: url("assets/scenes/scene-education.webp"); }
+body.landing-app .landing-main { position: relative; z-index: 1; }
+.pillar-band { display: none; }
+@media (max-width: 900px) {
+  .door-scene.is-active { opacity: .24; }
+  .pillar-band { display: block; flex: 0 0 auto; width: calc(100% + 2 * clamp(28px, 4.5vw, 56px)); max-width: none; height: 136px; object-fit: cover; margin: calc(-1 * clamp(28px, 4.5vw, 56px)) calc(-1 * clamp(28px, 4.5vw, 56px)) 20px; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-scene { transition: none; transform: none; }
+}

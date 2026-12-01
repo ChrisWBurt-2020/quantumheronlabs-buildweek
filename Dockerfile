@@ -5,6 +5,9 @@ COPY index.html styles.css landing.css border-beam.css script.js heron-mascot.js
 COPY assets/ /usr/share/nginx/html/assets/
 COPY platform/ /usr/share/nginx/html/platform/
 COPY privacy/ /usr/share/nginx/html/privacy/
+COPY contracting/ /usr/share/nginx/html/contracting/
+COPY community/ /usr/share/nginx/html/community/
+COPY education/ /usr/share/nginx/html/education/
 RUN find /usr/share/nginx/html -type d -exec chmod 755 {} + \
     && find /usr/share/nginx/html -type f -exec chmod 644 {} +
 

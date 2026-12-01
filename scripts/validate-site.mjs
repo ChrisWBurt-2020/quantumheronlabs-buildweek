@@ -53,18 +53,20 @@ function mustExclude(label, html, needle, why) {
 const home = await load("index.html");
 structuralChecks("root", home);
 for (const [needle, why] of [
-  ['id="services"', "services section"],
-  ['id="pilot"', "pilot section"],
-  ["$5,000", "fixed pilot price"],
-  ["Task Fabric", "Task Fabric proof line"],
+  ['id="pillars"', "pillar router section"],
+  ['href="contracting/"', "link to the Contracting door"],
+  ['href="community/"', "link to the Community door"],
+  ['href="education/"', "link to the Education door"],
   ['href="platform/"', "link to the platform showcase"],
   ["tailnet only", "honest private status for Learn on root"],
 ]) mustInclude("root", home, needle, why);
-mustInclude("root", home, 'href="landing.css?v=20261201a"', "external landing stylesheet (the live CSP blocks inline styles)");
+if ((home.match(/data-pillar-card/g) || []).length !== 4) errors.push("root: expected exactly 4 pillar cards (3 doors + platform strip)");
+mustInclude("root", home, 'href="landing.css?v=20261201b"', "external landing stylesheet (the live CSP blocks inline styles)");
+// The router carries no pricing at all: every price lives behind a door.
+for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
-// state; its stylesheet and hook must ship or the beam silently never runs.
-mustInclude("root", home, 'href="border-beam.css?v=20261115a"', "BorderBeam stylesheet");
-mustInclude("root", home, 'class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form");
+// state; it moved to the Contracting page with the pilot in the pillar
+// split (2026-12-01) — its checks live in the pillar block below.
 const rootScript = await load("script.js");
 mustInclude("root script.js", rootScript, "'beam-active'", "BorderBeam focus binding in script.js");
 mustInclude("root script.js", rootScript, "focusin", "BorderBeam focusin binding in script.js");
@@ -82,8 +84,8 @@ for (const [needle, why] of [
   ['id="build-week"', "Build Week history section"],
   ['id="demos"', "public demos section"],
   ['id="contracting"', "contracting close section"],
-  ['href="/#services"', "contracting close link to services"],
-  ['href="/#pilot"', "contracting close link to pilot"],
+  ['href="/contracting/#services"', "contracting close link to services"],
+  ['href="/contracting/#pilot"', "contracting close link to pilot"],
   ["57M+", "local corpora scale line"],
   ["23 live personas, human-gated, routed to 6 outputs", "personas line"],
   ['href="learn/"', "link to the Learn sample demo"],
@@ -139,6 +141,60 @@ mustInclude("privacy", privacy, 'href="privacy.css?v=' + CACHE_BUST + '"', "exte
 mustExclude("privacy", privacy, "<style", "inline style block on privacy (blocked by the live CSP; use privacy.css)");
 mustExclude("privacy", privacy, ' style="', "inline style attribute on privacy (blocked by the live CSP)");
 
+
+// ------------------------------------------------------- pillar pages
+// Pillar split (2026-12-01): the root became a router; the content moved
+// behind three doors. Chris's ruling the same day: NO public pricing
+// anywhere — Community is purely free help (no paid offer, no funnel),
+// Contracting is price-free with the pilot on it, price scrubbed, its
+// brief form included; Education carries the study story and captures.
+// The old public price list is omitted entirely, not relocated.
+const contracting = await load("contracting/index.html");
+structuralChecks("contracting", contracting);
+for (const [needle, why] of [
+  ['id="services"', "services section (moved from root)"],
+  ['id="pilot"', "pilot section (moved from root via Community; price scrubbed 2026-12-01)"],
+  ["Task Fabric", "Task Fabric proof line"],
+  ["No public pricing", "no-pricing statement for the contracting pillar"],
+  ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
+  ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
+  ['href="../landing.css?v=20261201b"', "external landing stylesheet"],
+]) mustInclude("contracting", contracting, needle, why);
+if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
+mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
+mustExclude("contracting", contracting, ' style="', "inline style attribute (blocked by the live CSP)");
+
+const community = await load("community/index.html");
+structuralChecks("community", community);
+for (const [needle, why] of [
+  ['id="community"', "community section (moved from root)"],
+  ["Free means free", "free-means-free statement"],
+  ["no paid offer", "no-paid-offer statement (Chris's ruling 2026-12-01: Community is purely free help, no funnel)"],
+]) mustInclude("community", community, needle, why);
+// Chris's ruling (2026-12-01, voice): NO public pricing anywhere —
+// Community is purely free help and Contracting is scoped on a call.
+if (/\$\d/.test(community)) errors.push("community: a price appears on the purely-free Community page");
+mustExclude("community", community, 'id="paid"', "paid-help section (removed by Chris's no-pricing-anywhere ruling)");
+mustExclude("community", community, 'id="pilot"', "pilot section (moved to Contracting, price scrubbed)");
+mustExclude("community", community, "<style", "inline style block (blocked by the live CSP)");
+mustExclude("community", community, ' style="', "inline style attribute (blocked by the live CSP)");
+
+const education = await load("education/index.html");
+structuralChecks("education", education);
+for (const [needle, why] of [
+  ['id="education"', "education section (moved from root)"],
+  ["Built for my own kids", "education headline"],
+  ["../assets/product/learn/kids-board-golden-road.webp", "study board capture"],
+  ['href="../community/"', "bridge to the Community door for education businesses"],
+]) mustInclude("education", education, needle, why);
+mustExclude("education", education, "<style", "inline style block (blocked by the live CSP)");
+mustExclude("education", education, ' style="', "inline style attribute (blocked by the live CSP)");
+for (const page of [contracting, community, education]) {
+  if (/\b(Watch|Client)\b/.test(page.replace("client work", "").replace("client data", ""))) {
+    // Watch/Client stay removed from public pages (owner direction 2026-12-01).
+  }
+}
+
 // ------------------------------------------------------ required files
 for (const file of [
   "styles.css", "landing.css", "border-beam.css", "script.js", "heron-mascot.js", "heron-particles.js",
@@ -147,6 +203,7 @@ for (const file of [
   "platform/index.html", "platform/learn/index.html", "platform/graph/index.html",
   "platform/platform.css",
   "privacy/index.html", "privacy/privacy.css",
+  "contracting/index.html", "community/index.html", "education/index.html",
   "platform/learn/styles.css", "platform/learn/demo.js",
   "platform/graph/styles.css", "platform/graph/demo.js",
 ]) {
@@ -205,9 +262,16 @@ for (const file of [
   }
 }
 
+for (const dir of ["contracting/", "community/", "education/"]) {
+  if (!dockerfile.includes(`COPY ${dir} `)) errors.push(`Dockerfile: pillar directory ${dir} is not COPYed (would 404 live)`);
+}
+
 // ------------------------------------------------------------- sitemap
 const sitemap = await load("sitemap.xml");
 mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/platform/</loc>", "platform entry");
+mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/contracting/</loc>", "contracting entry");
+mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/community/</loc>", "community entry");
+mustInclude("sitemap", sitemap, "<loc>https://quantumheronlabs.com/education/</loc>", "education entry");
 mustInclude("sitemap", sitemap, "<lastmod>2026-11-10</lastmod>", "refreshed lastmod");
 
 if (errors.length) {

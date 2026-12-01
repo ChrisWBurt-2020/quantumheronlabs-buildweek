@@ -110,3 +110,16 @@ if (footerEl && 'IntersectionObserver' in window) {
     });
   }, { threshold: 0.05 }).observe(footerEl);
 }
+
+// Pillar cards (root router): the card crossing the centre band of the
+// viewport is the one you are reading, so it is the one that highlights.
+// .is-active is added/removed by this observer only; CSS owns the look.
+const pillarCards = [...document.querySelectorAll('[data-pillar-card]')];
+if (pillarCards.length && 'IntersectionObserver' in window) {
+  const pillarObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-active', entry.isIntersecting);
+    });
+  }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+  pillarCards.forEach((card) => pillarObserver.observe(card));
+}

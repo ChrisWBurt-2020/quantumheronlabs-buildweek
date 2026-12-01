@@ -162,13 +162,15 @@ for (const surface of ["watch", "feed", "graph", "learn", "client"]) {
 }
 
 // ------------------------------------------- fresh capture manifests
-// Watch + Feed were recaptured 2026-11-10 from their public surfaces.
-// Their manifests must be dated, complete, and hash-true. The July 2026
-// manifests for graph/learn/client remain in the repo as an archive and
-// are deliberately NOT checked here — those captures are not presented
-// on the platform page as current.
+// Feed was recaptured 2026-11-10 from its public surface. Its manifest
+// must be dated, complete, and hash-true. The July 2026 manifests for
+// graph/learn remain in the repo as an archive and are deliberately NOT
+// checked here — those captures are not presented on the platform page
+// as current. (Watch and Client were removed from all public pages on
+// 2026-12-01 at the owner's direction; their captures and manifests were
+// removed with them, so they are not checked either.)
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
-for (const surface of ["watch", "feed"]) {
+for (const surface of ["feed"]) {
   let manifest;
   try {
     manifest = JSON.parse(await readFile(path.join(root, `assets/product/${surface}/manifest.json`), "utf8"));

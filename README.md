@@ -13,7 +13,7 @@ The public site for Quantum Heron Labs LLC. Two surfaces, two jobs:
 - Platform public demos (fictional sample data, in-browser only):
   - Learn demo: <https://quantumheronlabs.com/platform/learn/>
   - Graph demo: <https://quantumheronlabs.com/platform/graph/>
-- Original Build Week surfaces: Watch (public demo), Feed, Client — linked from `/platform/` with their current status. The real Learn / Study Loop and the real Heron Graph are **private**; there is no public live Learn, and `learn.quantumheronlabs.com` is not a public destination. The public demos above exist precisely so a prospect can see the shape without touching private data.
+- Original Build Week surfaces: Feed — linked from `/platform/` with its current status. The real Learn / Study Loop and the real Heron Graph are **private**; there is no public live Learn, and `learn.quantumheronlabs.com` is not a public destination. The public demos above exist precisely so a prospect can see the shape without touching private data.
 
 ## History
 

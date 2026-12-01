@@ -65,7 +65,7 @@ mustInclude("root", home, 'href="landing.css?v=20261201b"', "external landing st
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
-// state; it moved to the Community page with the pilot in the pillar
+// state; it moved to the Contracting page with the pilot in the pillar
 // split (2026-12-01) — its checks live in the pillar block below.
 const rootScript = await load("script.js");
 mustInclude("root script.js", rootScript, "'beam-active'", "BorderBeam focus binding in script.js");
@@ -85,7 +85,7 @@ for (const [needle, why] of [
   ['id="demos"', "public demos section"],
   ['id="contracting"', "contracting close section"],
   ['href="/contracting/#services"', "contracting close link to services"],
-  ['href="/community/#pilot"', "contracting close link to pilot"],
+  ['href="/contracting/#pilot"', "contracting close link to pilot"],
   ["57M+", "local corpora scale line"],
   ["23 live personas, human-gated, routed to 6 outputs", "personas line"],
   ['href="learn/"', "link to the Learn sample demo"],
@@ -144,16 +144,20 @@ mustExclude("privacy", privacy, ' style="', "inline style attribute on privacy (
 
 // ------------------------------------------------------- pillar pages
 // Pillar split (2026-12-01): the root became a router; the content moved
-// behind three doors. Contracting carries NO pricing (Chris's rule);
-// Community carries every price in the open, the pilot and its brief
-// form included; Education carries the study story and its captures.
+// behind three doors. Chris's ruling the same day: NO public pricing
+// anywhere — Community is purely free help (no paid offer, no funnel),
+// Contracting is price-free with the pilot on it, price scrubbed, its
+// brief form included; Education carries the study story and captures.
+// The old public price list is omitted entirely, not relocated.
 const contracting = await load("contracting/index.html");
 structuralChecks("contracting", contracting);
 for (const [needle, why] of [
   ['id="services"', "services section (moved from root)"],
+  ['id="pilot"', "pilot section (moved from root via Community; price scrubbed 2026-12-01)"],
   ["Task Fabric", "Task Fabric proof line"],
   ["No public pricing", "no-pricing statement for the contracting pillar"],
-  ['href="../community/#pilot"', "pointer to the pilot on the Community page"],
+  ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
+  ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
   ['href="../landing.css?v=20261201b"', "external landing stylesheet"],
 ]) mustInclude("contracting", contracting, needle, why);
 if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
@@ -164,13 +168,14 @@ const community = await load("community/index.html");
 structuralChecks("community", community);
 for (const [needle, why] of [
   ['id="community"', "community section (moved from root)"],
-  ['id="paid"', "paid-help section, kept separate from the free days"],
-  ['id="pilot"', "pilot section (moved from root)"],
-  ["$5,000", "fixed pilot price, priced in the open on this door"],
-  ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
-  ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ["tailnet only", "honest private status for Learn"],
+  ["Free means free", "free-means-free statement"],
+  ["no paid offer", "no-paid-offer statement (Chris's ruling 2026-12-01: Community is purely free help, no funnel)"],
 ]) mustInclude("community", community, needle, why);
+// Chris's ruling (2026-12-01, voice): NO public pricing anywhere —
+// Community is purely free help and Contracting is scoped on a call.
+if (/\$\d/.test(community)) errors.push("community: a price appears on the purely-free Community page");
+mustExclude("community", community, 'id="paid"', "paid-help section (removed by Chris's no-pricing-anywhere ruling)");
+mustExclude("community", community, 'id="pilot"', "pilot section (moved to Contracting, price scrubbed)");
 mustExclude("community", community, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("community", community, ' style="', "inline style attribute (blocked by the live CSP)");
 

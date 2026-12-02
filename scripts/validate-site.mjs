@@ -164,6 +164,12 @@ for (const [needle, why] of [
   ["Built for my own kids", "education headline"],
   ["../assets/product/learn/kids-board-golden-road.webp", "study board capture"],
   ['href="../community/"', "bridge to the Community door for education businesses"],
+  ['id="lab-previews"', "From the Lab previews section (2026-12-01: Learn + Feed ideation previews, Education first)"],
+  ["../assets/product/lab/heron-feed-lab-preview.webp", "Heron Feed lab preview (faithful mock render)"],
+  ["../assets/product/lab/heron-learn-lab-preview.webp", "Heron Learn lab preview (faithful mock render)"],
+  ["MOCK RENDER, SAMPLE CONTENT", "honest mock-render labelling on the lab preview captions"],
+  ["faithful mock renders", "honest mock-render framing in the lab intro"],
+  ["From the Lab", "From the Lab strip tying the doors together"],
 ]) mustInclude("education", education, needle, why);
 for (const [label, page] of [["contracting", contracting], ["community", community], ["education", education]]) {
   mustInclude(label, page, 'data-pillnav', "bottom sticky pill nav");
@@ -190,6 +196,7 @@ for (const file of [
   "contracting/palmetteaux-estimator/faucet-corroded.jpg",
   "assets/scenes/scene-build.webp", "assets/scenes/scene-community.webp", "assets/scenes/scene-education.webp",
   "assets/scenes/scene-build-mobile.webp", "assets/scenes/scene-community-mobile.webp", "assets/scenes/scene-education-mobile.webp",
+  "assets/product/lab/heron-feed-lab-preview.webp", "assets/product/lab/heron-learn-lab-preview.webp", "assets/product/lab/manifest.json",
 ]) {
   try { await access(path.join(root, file)); } catch { errors.push(`missing required asset: ${file}`); }
 }

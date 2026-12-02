@@ -70,7 +70,7 @@ mustExclude("root", home, "site-header", "site header (cards-only landing, 2026-
 mustInclude("root", home, 'data-goto-card="0"', "landing pills switch cards");
 mustInclude("root", home, 'class="door-scenes"', "door scene stage (2026-12-01: one twilight scene per door, backdrop form)");
 if ((home.match(/data-door-scene/g) || []).length !== 3) errors.push("root: expected exactly 3 door scenes (one per door)");
-mustInclude("root", home, 'href="landing.css?v=20261201e"', "external landing stylesheet (the live CSP blocks inline styles)");
+mustInclude("root", home, 'href="landing.css?v=20261202a"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
@@ -111,7 +111,7 @@ for (const [needle, why] of [
   ["No public pricing", "no-pricing statement for the contracting pillar"],
   ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
   ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ['href="../landing.css?v=20261201e"', "external landing stylesheet"],
+  ['href="../landing.css?v=20261202a"', "external landing stylesheet"],
 ]) mustInclude("contracting", contracting, needle, why);
 if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
 mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
@@ -133,10 +133,12 @@ for (const [needle, why] of [
   ["estimator outputs", "scoped framing: figures are estimator outputs, not QHL prices"],
   ["not Quantum Heron Labs prices", "explicit no-QHL-pricing framing"],
   ["currently paused", "honest business status (Palmetteaux is not taking bookings)"],
+  ["A ballpark from a photo", "OpenWorks-style story headline at the top of the case page (2026-12-02)"],
+  ["HOW IT WORKS", "proof separator below the story card (2026-12-02)"],
   ["captured from the production system on December 1, 2026", "capture provenance line"],
   ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
   ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
-  ['href="../../landing.css?v=20261201e"', "external landing stylesheet"],
+  ['href="../../landing.css?v=20261202a"', "external landing stylesheet"],
 ]) mustInclude("contracting/palmetteaux-estimator", caseStudy, needle, why);
 mustExclude("contracting/palmetteaux-estimator", caseStudy, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("contracting/palmetteaux-estimator", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");
@@ -148,6 +150,10 @@ for (const [needle, why] of [
   ['id="community"', "community section (moved from root)"],
   ["Free means free", "free-means-free statement"],
   ["no paid offer", "no-paid-offer statement (Chris's ruling 2026-12-01: Community is purely free help, no funnel)"],
+  ["official OpenWorks page", "official-examples attribution: stories are from OpenAI, in summary (2026-12-02)"],
+  ["not Quantum Heron Labs clients", "official-examples attribution: not QHL clients (2026-12-02)"],
+  ["not an endorsement by OpenAI", "official-examples attribution: no endorsement implied (2026-12-02)"],
+  ["https://openai.com/openworks/", "link to the official OpenWorks source (2026-12-02)"],
 ]) mustInclude("community", community, needle, why);
 // Chris's ruling (2026-12-01, voice): NO public pricing anywhere —
 // Community is purely free help and Contracting is scoped on a call.

@@ -59,7 +59,6 @@ This repository began as the OpenAI Build Week 2026 submission site
 dated, in:
 
 - [`SUBMISSION.md`](./SUBMISSION.md) — **historical record** of the July submission
-- [`BUILDWEEK_DELTA.md`](./BUILDWEEK_DELTA.md) — **historical record** of the Build Week changes
 
 The site has been rebuilt several times since July; the current
 three-door, cards-only form shipped in December 2026.

@@ -68,14 +68,11 @@ mustExclude("root", home, 'class="hero"', "hero/intro section (cards-only landin
 mustExclude("root", home, "<footer", "footer (cards-only landing, 2026-12-01)");
 mustExclude("root", home, "site-header", "site header (cards-only landing, 2026-12-01)");
 mustInclude("root", home, 'data-goto-card="0"', "landing pills switch cards");
-for (const pose of ["heron-building", "heron-listening", "heron-learning", "heron-needs_input"]) mustInclude("root", home, `assets/heron-poses/${pose}.png`, `heron pose sprite (${pose}) on a landing card / Contact`);
-mustInclude("root", home, 'class="pillar-heron pillar-heron--building"', "building heron pose on the Contracting card");
-mustInclude("root", home, 'class="pillar-heron pillar-heron--listening"', "listening heron pose on the Community card");
-mustInclude("root", home, 'class="pillar-heron pillar-heron--learning"', "learning heron pose on the Education card");
-mustInclude("root", home, 'class="contact-heron"', "hand-up heron pose in the contact modal");
+mustExclude("root", home, "pillar-heron", "per-card heron pose sprites (removed 2026-12-02 — the one bottom-right companion re-poses per card instead)");
+mustExclude("root", home, "heron-poses/", "per-card heron pose sprite assets (removed 2026-12-02)");
 mustInclude("root", home, 'class="door-scenes"', "door scene stage (2026-12-01: one twilight scene per door, backdrop form)");
 if ((home.match(/data-door-scene/g) || []).length !== 3) errors.push("root: expected exactly 3 door scenes (one per door)");
-mustInclude("root", home, 'href="landing.css?v=20261202a"', "external landing stylesheet (the live CSP blocks inline styles)");
+mustInclude("root", home, 'href="landing.css?v=20261202b"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
@@ -84,6 +81,9 @@ for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root
 const rootScript = await load("script.js");
 mustInclude("root script.js", rootScript, "'beam-active'", "BorderBeam focus binding in script.js");
 mustInclude("root script.js", rootScript, "focusin", "BorderBeam focusin binding in script.js");
+mustInclude("root script.js", rootScript, "companionPoseByDoor", "companion pose follows the centred card (2026-12-02)");
+mustInclude("root script.js", rootScript, "'awaiting_approval'", "hand-up companion pose while the Contact modal is open (2026-12-02)");
+mustInclude("root script.js", rootScript, "heron:companion-state", "companion pose re-applied after companion-side resets (2026-12-02)");
 mustExclude("root", home, "<style", "inline style block on root (blocked by the live CSP; use landing.css)");
 mustExclude("root", home, ' style="', "inline style attribute on root (blocked by the live CSP)");
 mustExclude("root", home, "audience=judge", "retired judge funnel");
@@ -116,7 +116,7 @@ for (const [needle, why] of [
   ["No public pricing", "no-pricing statement for the contracting pillar"],
   ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
   ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ['href="../landing.css?v=20261202a"', "external landing stylesheet"],
+  ['href="../landing.css?v=20261202b"', "external landing stylesheet"],
 ]) mustInclude("contracting", contracting, needle, why);
 if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
 mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
@@ -141,7 +141,7 @@ for (const [needle, why] of [
   ["captured from the production system on December 1, 2026", "capture provenance line"],
   ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
   ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
-  ['href="../../landing.css?v=20261202a"', "external landing stylesheet"],
+  ['href="../../landing.css?v=20261202b"', "external landing stylesheet"],
 ]) mustInclude("contracting/palmetteaux-estimator", caseStudy, needle, why);
 mustExclude("contracting/palmetteaux-estimator", caseStudy, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("contracting/palmetteaux-estimator", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");
@@ -195,7 +195,6 @@ for (const file of [
   "contracting/palmetteaux-estimator/faucet-corroded.jpg",
   "assets/scenes/scene-build.webp", "assets/scenes/scene-community.webp", "assets/scenes/scene-education.webp",
   "assets/scenes/scene-build-mobile.webp", "assets/scenes/scene-community-mobile.webp", "assets/scenes/scene-education-mobile.webp",
-  "assets/heron-poses/heron-building.png", "assets/heron-poses/heron-listening.png", "assets/heron-poses/heron-learning.png", "assets/heron-poses/heron-needs_input.png",
 ]) {
   try { await access(path.join(root, file)); } catch { errors.push(`missing required asset: ${file}`); }
 }

@@ -208,3 +208,32 @@ body.landing-app .landing-main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .door-scene { transition: none; transform: none; }
 }
+
+/* Heron card poses (2026-12-02, Chris's picks + tap): the Heron
+   Companion v3 poses as a foreground accent on each landing card —
+   Contracting = building, Community = listening, Education = learning
+   (open book) — and the hand-up (needs_input) pose on Contact (pill +
+   modal). Stills are single transparent frames cut from the v3 atlas
+   (exocortex-hub heron-companion-sdk); the atlas's own frame animation
+   is a +/-0.35% breathing scale that rounds to identical pixels for
+   three of these poses, so the motion here is CSS instead: enhanced
+   breathing, +/-2.5% scale with a gentle ~4px rise/fall (the values
+   Chris approved in the preview GIF), ease-in-out, staggered per card
+   so the herons never move in sync. */
+.pillar-card { position: relative; }
+.pillar-heron { position: absolute; top: 16px; right: 18px; z-index: 3; width: 102px; height: auto; pointer-events: none; transform-origin: 50% 100%; animation: heron-breathe 4.2s ease-in-out infinite; }
+.pillar-heron--listening { animation-duration: 4.5s; animation-delay: .7s; }
+.pillar-heron--learning { animation-duration: 3.8s; animation-delay: 1.35s; }
+@keyframes heron-breathe { 0%, 100% { transform: translateY(4px) scale(.975); } 50% { transform: translateY(-4px) scale(1.025); } }
+.pillnav .pill-contact { display: inline-flex; align-items: center; gap: 7px; }
+.pill-heron { width: 20px; height: auto; flex: 0 0 auto; transform-origin: 50% 100%; animation: heron-breathe 4.6s ease-in-out infinite; animation-delay: 2s; }
+.contact-heron { position: absolute; top: 16px; right: 62px; width: 76px; height: auto; pointer-events: none; transform-origin: 50% 100%; animation: heron-breathe 4.4s ease-in-out infinite; animation-delay: 1.9s; }
+@media (max-width: 900px) {
+  /* Mobile: the heron stands in the card's scene header band instead of
+     floating over the scrolling copy (bottom placement covered card
+     text and collided with the companion heron at screen bottom-right). */
+  .pillar-heron { width: 76px; top: 8px; right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-heron, .pill-heron, .contact-heron { animation: none; transform: none; }
+}

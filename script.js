@@ -240,15 +240,17 @@ document.querySelectorAll('[data-goto-card]').forEach((pill) => {
 
 // Wheel over the track scrolls the track sideways (the landing page
 // itself never scrolls vertically). A card whose own copy overflows
-// keeps its internal vertical scroll until it reaches the end.
+// keeps its internal vertical scroll (the inner .pillar-card-scroll,
+// never the beam-carrying card itself) until it reaches the end.
 if (pillarTrack) {
   pillarTrack.addEventListener('wheel', (event) => {
     if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const card = event.target.closest('.pillar-card');
-    if (card && card.scrollHeight > card.clientHeight) {
+    const scroller = card?.querySelector('.pillar-card-scroll') || event.target.closest('.pillar-card-scroll');
+    if (scroller && scroller.scrollHeight > scroller.clientHeight) {
       const up = event.deltaY < 0;
-      const canScroll = up ? card.scrollTop > 0
-        : card.scrollTop + card.clientHeight < card.scrollHeight - 1;
+      const canScroll = up ? scroller.scrollTop > 0
+        : scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1;
       if (canScroll) return;
     }
     event.preventDefault();

@@ -175,9 +175,23 @@ body.landing-app { height: 100dvh; overflow: hidden; display: flex; flex-directi
 .landing-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; width: min(100% - clamp(24px, 4vw, 72px), 1320px); margin: 0 auto; }
 .landing-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 4px 0; }
 .landing-main .pillar-track { flex: 1 1 auto; min-height: 0; align-items: stretch; padding: 18px 4px 92px; }
-.landing-main .pillar-card { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--lime) transparent; }
-.landing-main .pillar-card::-webkit-scrollbar { width: 5px; }
-.landing-main .pillar-card::-webkit-scrollbar-thumb { background: var(--lime); }
+/* BorderBeam scroll-carrier fix (2026-12-03): the beam carrier must never
+   be a scroll container -- an absolutely-positioned ::before inside a
+   scroller is laid out at the scroll origin and scrolls with the content,
+   so after an internal scroll the beam's bottom edge rose mid-card
+   (reported from a phone screenshot). The card therefore carries NO
+   overflow and no padding in the landing layout: scrolling moves to the
+   inner .pillar-card-scroll, which takes the card padding (the same
+   clamp), so the .pillar-band negative-margin math (based on that clamp)
+   resolves against the inner padding exactly as before. Overflow stays
+   at its default (visible) on the card -- not hidden -- so the focused
+   card's 18px offset box-shadow and the beam's outer glow, which paint
+   outside the border box, are never clipped; the inner scroller clips
+   its own content to its own box, which is the card's content box. */
+.landing-main .pillar-card { padding: 0; }
+.landing-main .pillar-card-scroll { overflow-y: auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: clamp(28px, 4.5vw, 56px); scrollbar-width: thin; scrollbar-color: var(--lime) transparent; }
+.landing-main .pillar-card-scroll::-webkit-scrollbar { width: 5px; }
+.landing-main .pillar-card-scroll::-webkit-scrollbar-thumb { background: var(--lime); }
 
 /* Door scenes (2026-12-01, Chris's verdicts after the 3-pass
    Playwright + Antigravity loop): each door card gets its own twilight

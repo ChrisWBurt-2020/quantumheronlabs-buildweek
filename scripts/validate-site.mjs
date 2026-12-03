@@ -72,7 +72,7 @@ mustExclude("root", home, "pillar-heron", "per-card heron pose sprites (removed 
 mustExclude("root", home, "heron-poses/", "per-card heron pose sprite assets (removed 2026-12-02)");
 mustInclude("root", home, 'class="door-scenes"', "door scene stage (2026-12-01: one twilight scene per door, backdrop form)");
 if ((home.match(/data-door-scene/g) || []).length !== 3) errors.push("root: expected exactly 3 door scenes (one per door)");
-mustInclude("root", home, 'href="landing.css?v=20261202b"', "external landing stylesheet (the live CSP blocks inline styles)");
+mustInclude("root", home, 'href="landing.css?v=20261203a"', "external landing stylesheet (the live CSP blocks inline styles)");
 // The router carries no pricing at all: every price lives behind a door.
 for (const price of ["$5,000", "$75", "$85", "$95", "$1,500"]) mustExclude("root", home, price, "pricing on the root router");
 // BorderBeam (2026-11-15): the pilot-brief form is the site's only live
@@ -88,6 +88,35 @@ mustExclude("root", home, "<style", "inline style block on root (blocked by the 
 mustExclude("root", home, ' style="', "inline style attribute on root (blocked by the live CSP)");
 mustExclude("root", home, "audience=judge", "retired judge funnel");
 mustExclude("root", home, 'id="judge"', "retired judge section");
+
+// ------------------------------------------- beam scroll carrier (2026-12-03)
+// BorderBeam carrier contract: the beam carrier (.pillar-card) must never
+// be a scroll container -- an absolutely-positioned ::before inside a
+// scroller is laid out at the scroll origin and scrolls with the content,
+// so after an internal scroll the beam's bottom edge rises mid-card.
+// Scrolling lives on the inner .pillar-card-scroll instead.
+const landingCss = await load("landing.css");
+function ruleBlock(css, selector) {
+  const i = css.indexOf(selector);
+  if (i < 0) return "";
+  const open = css.indexOf("{", i);
+  const close = css.indexOf("}", open);
+  return css.slice(open + 1, close);
+}
+for (const sel of [".pillar-card {", ".landing-main .pillar-card {"]) {
+  const blk = ruleBlock(landingCss, sel);
+  if (!blk) errors.push(`landing.css: missing rule for ${sel}`);
+  else if (/overflow/.test(blk)) errors.push(`landing.css: ${sel} sets overflow -- the beam carrier must not be a scroll container (2026-12-03)`);
+}
+const scrollBlock = ruleBlock(landingCss, ".landing-main .pillar-card-scroll {");
+if (!scrollBlock.includes("overflow-y: auto")) errors.push("landing.css: .pillar-card-scroll must carry overflow-y: auto (the card's internal scroll moved inside, 2026-12-03)");
+if (!scrollBlock.includes("padding: clamp(28px, 4.5vw, 56px)")) errors.push("landing.css: .pillar-card-scroll must carry the card padding clamp so .pillar-band negative margins resolve as before");
+const cardArticles = [...home.matchAll(/<article class="pillar-card beam reveal" data-pillar-card>([\s\S]*?)<\/article>/g)];
+cardArticles.forEach((a, i) => {
+  const count = (a[1].match(/class="pillar-card-scroll"/g) || []).length;
+  if (count !== 1) errors.push(`root: pillar card ${i + 1} must contain exactly one .pillar-card-scroll wrapper (found ${count})`);
+});
+mustInclude("root script.js", rootScript, "querySelector('.pillar-card-scroll')", "wheel handler retargeted to the inner scroller (2026-12-03)");
 
 // ------------------------------------------------------------ privacy
 // The last inline block on the site (removed 2026-11-10): the privacy
@@ -116,7 +145,7 @@ for (const [needle, why] of [
   ["No public pricing", "no-pricing statement for the contracting pillar"],
   ['class="pilot-brief beam"', "BorderBeam hook class on the pilot-brief form"],
   ['href="../border-beam.css?v=20261115a"', "BorderBeam stylesheet"],
-  ['href="../landing.css?v=20261202b"', "external landing stylesheet"],
+  ['href="../landing.css?v=20261203a"', "external landing stylesheet"],
 ]) mustInclude("contracting", contracting, needle, why);
 if (/\$\d/.test(contracting)) errors.push("contracting: a price appears on the no-pricing pillar page");
 mustExclude("contracting", contracting, "<style", "inline style block (blocked by the live CSP)");
@@ -141,7 +170,7 @@ for (const [needle, why] of [
   ["captured from the production system on December 1, 2026", "capture provenance line"],
   ['src="drywall-hole.jpg?v=20261201a"', "drywall demo photo"],
   ['src="faucet-corroded.jpg?v=20261201a"', "faucet demo photo"],
-  ['href="../../landing.css?v=20261202b"', "external landing stylesheet"],
+  ['href="../../landing.css?v=20261203a"', "external landing stylesheet"],
 ]) mustInclude("contracting/palmetteaux-estimator", caseStudy, needle, why);
 mustExclude("contracting/palmetteaux-estimator", caseStudy, "<style", "inline style block (blocked by the live CSP)");
 mustExclude("contracting/palmetteaux-estimator", caseStudy, ' style="', "inline style attribute (blocked by the live CSP)");

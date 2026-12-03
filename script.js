@@ -120,6 +120,35 @@ const pillarTrack = document.querySelector('[data-pillar-track]');
 const pillarCards = [...document.querySelectorAll('[data-pillar-card]')];
 const doorScenes = [...document.querySelectorAll('[data-door-scene]')];
 const pillFor = (name) => document.querySelector(`[data-pill="${name}"]`);
+// Heron companion pose (root landing only): ONE heron — the fixed
+// bottom-right companion — re-poses to match the centred card. The
+// companion bundle exposes window.HeronCompanion.setState(state,
+// label, transient); "Ready" is on its label whitelist, so the bubble
+// stays "HERON / Ready" in every pose. State -> atlas row: building
+// 4, listening 1, learning 3, awaiting_approval 5 (hand-up), idle 0
+// (the fallback it shows today). The companion's bootstrap resets it
+// to idle once it settles (and its socket can reset it later); every
+// reset fires 'heron:companion-state', so if that event reports a
+// state that is not the current card's pose, re-apply ours. On this
+// anonymous page the companion's own transitions are only resets —
+// there is no chat/activity state flow here to fight.
+const companionPoseByDoor = { contracting: 'building', community: 'listening', education: 'learning' };
+let companionPose = 'idle';
+function applyCompanionPose() {
+  const companion = window.HeronCompanion;
+  if (!companion || typeof companion.setState !== 'function') return;
+  try { companion.setState(companionPose, 'Ready', false); } catch { /* companion not mounted — nothing to pose */ }
+}
+function setCompanionPose(state) {
+  companionPose = state;
+  applyCompanionPose();
+}
+if (pillarTrack) {
+  window.addEventListener('heron:companion-state', (event) => {
+    if (event.detail && event.detail.state && event.detail.state !== companionPose) applyCompanionPose();
+  });
+}
+
 let focusedCard = null;
 
 function setFocusedCard(card) {
@@ -141,6 +170,8 @@ function setFocusedCard(card) {
   doorScenes.forEach((scene, sceneIndex) => scene.classList.toggle('is-active', sceneIndex === i));
   if (prev) prev.disabled = i <= 0;
   if (next) next.disabled = i >= pillarCards.length - 1;
+  // The bottom-right companion wears the centred door's pose.
+  setCompanionPose(companionPoseByDoor[door] || 'idle');
 }
 
 function focusClosestCard() {
@@ -245,6 +276,19 @@ if (contactModal) {
     btn.addEventListener('click', () => contactModal.showModal());
   });
   contactModal.querySelector('[data-contact-close]')?.addEventListener('click', () => contactModal.close());
+  // While the Contact modal is open, the companion raises a wing
+  // (hand-up / awaiting_approval). Esc, backdrop, and x all funnel
+  // through the dialog's close event, which returns the companion to
+  // the centred card's pose. Root landing only (pillarTrack present).
+  if (pillarTrack) {
+    document.querySelectorAll('[data-contact-open]').forEach((btn) => {
+      btn.addEventListener('click', () => setCompanionPose('awaiting_approval'));
+    });
+    contactModal.addEventListener('close', () => {
+      const door = focusedCard?.getAttribute('data-door');
+      setCompanionPose(companionPoseByDoor[door] || 'idle');
+    });
+  }
   contactModal.addEventListener('click', (event) => {
     if (event.target === contactModal) contactModal.close();
   });

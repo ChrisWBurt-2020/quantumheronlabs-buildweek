@@ -208,3 +208,27 @@ body.landing-app .landing-main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .door-scene { transition: none; transform: none; }
 }
+
+/* Heron companion pose follows the centred card (2026-12-02, Chris's
+   correction): there is ONE heron on the landing — the fixed
+   bottom-right companion — and it changes pose as the centred card
+   changes. script.js drives it through the companion bundle's own
+   window.HeronCompanion.setState API (Contracting = building,
+   Community = listening, Education = learning, Contact modal open =
+   awaiting_approval / hand-up, fallback = idle; the bubble label
+   stays "Ready"). The first cut's per-card pose sprites were removed
+   as redundant. The companion renders inside a shadow root, so the
+   page can only animate its host element: enhanced breathing (the
+   values Chris approved — +/-2.5% scale with a ~4px rise/fall,
+   ease-in-out) on the host, transform-origin at the host's
+   bottom-right corner, where the sprite sits. Breathing pauses
+   while the visitor hovers or keyboard-interacts with the companion
+   (bubble showing / tray open), and reduced motion turns it off.
+   Scoped to body.landing-app so the door pages' companion is
+   untouched. */
+body.landing-app heron-companion { transform-origin: 100% 100%; animation: heron-companion-breathe 4.2s ease-in-out infinite; }
+@keyframes heron-companion-breathe { 0%, 100% { transform: translateY(4px) scale(.975); } 50% { transform: translateY(-4px) scale(1.025); } }
+body.landing-app heron-companion:hover, body.landing-app heron-companion:focus-within { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  body.landing-app heron-companion { animation: none; transform: none; }
+}
